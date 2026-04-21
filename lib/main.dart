@@ -12,7 +12,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'GPA Calculator',
-      debugShowCheckedModeBanner: false,
+      theme:
+          ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue)),
       home: const GpaCalculatorPage(),
     );
   }
@@ -40,24 +41,40 @@ class _GpaCalculatorPageState extends State<GpaCalculatorPage> {
     double? mark = double.tryParse(text);
     if (mark == null) return 0.0;
 
-    if (mark >= 80) return 4.00;
-    if (mark >= 75) return 3.67;
-    if (mark >= 70) return 3.33;
-    if (mark >= 65) return 3.00;
-    if (mark >= 60) return 2.67;
-    if (mark >= 55) return 2.33;
-    if (mark >= 50) return 2.00;
-    if (mark >= 45) return 1.67;
-    if (mark >= 40) return 1.33;
-    if (mark >= 35) return 1.00;
-    return 0.0;
+    if (mark >= 80) {
+      return 4.00;
+    } else if (mark >= 75) {
+      return 3.67;
+    } else if (mark >= 70) {
+      return 3.33;
+    } else if (mark >= 65) {
+      return 3.00;
+    } else if (mark >= 60) {
+      return 2.67;
+    } else if (mark >= 55) {
+      return 2.33;
+    } else if (mark >= 50) {
+      return 2.00;
+    } else if (mark >= 45) {
+      return 1.67;
+    } else if (mark >= 40) {
+      return 1.33;
+    } else if (mark >= 35) {
+      return 1.00;
+    } else {
+      return 0.0;
+    }
   }
 
   // PROCESS: Convert GPA to status
   String _getStatus(double gpa) {
-    if (gpa >= 3.67) return "Dean's List";
-    if (gpa >= 2.00) return 'Pass';
-    return 'Fail';
+    if (gpa >= 3.67) {
+      return "Dean's List";
+    } else if (gpa >= 2.00) {
+      return 'Pass';
+    } else {
+      return 'Fail';
+    }
   }
 
   void _calculateGPA() {
@@ -72,15 +89,6 @@ class _GpaCalculatorPageState extends State<GpaCalculatorPage> {
     });
 
     player.play(AssetSource('audio/result.mp3'));
-  }
-
-  @override
-  void dispose() {
-    _controller1.dispose();
-    _controller2.dispose();
-    _controller3.dispose();
-    player.dispose();
-    super.dispose();
   }
 
   @override
@@ -172,16 +180,13 @@ class _GpaCalculatorPageState extends State<GpaCalculatorPage> {
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
         children: [
-          Expanded(flex: 2, child: Text(label)),
+          Expanded(child: Text(label)),
           Expanded(
-            flex: 3,
             child: TextField(
               controller: controller,
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: '0-100',
-              ),
+                  border: OutlineInputBorder(), hintText: '0-100'),
             ),
           ),
         ],
